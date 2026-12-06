@@ -104,7 +104,7 @@ export function BlackWhiteQuestion({ scale, basePath, notes, dots, image }: Page
 
   useEffect(() => {
     if (!correct) return;
-    playScale(pitches);
+    playScale(pitches, pitches.length > 8 ? 0.13 : 0.16);
     recordAttempts(slug, attempts);
     // deliberately no auto-advance: P1 asks for a button, not a 1s jump
   }, [correct]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -126,6 +126,7 @@ export function BlackWhiteQuestion({ scale, basePath, notes, dots, image }: Page
   }
 
   const done = correct || submitted;
+  const wide = notes.length > 8;
 
   return <QuizLayout scale={scale} basePath={basePath} step={1} title="Black or White?" instruction="Tap or click each note to cycle: ? → White key → Black key → ?.">
     <section className="score-panel" aria-label="Interactive scale score">
@@ -134,7 +135,7 @@ export function BlackWhiteQuestion({ scale, basePath, notes, dots, image }: Page
         <span>{selections.filter(value => value !== null).length} / {notes.length} selected</span>
       </div>
       <div className="score-scroll" tabIndex={0} aria-label="Scale score. On a small screen, scroll horizontally to see all notes.">
-        <ScoreFrame src={image} alt={`${scale} scale score`} className="score-sheet-notes">
+        <ScoreFrame src={image} alt={`${scale} scale score`} className={`score-sheet-notes${wide ? " is-wide" : ""}`}>
           {dots.map((dot, index) => {
             const selected = selections[index];
             const isWrong = submitted && wrong.includes(index);
@@ -159,7 +160,7 @@ export function BlackWhiteQuestion({ scale, basePath, notes, dots, image }: Page
           })}
         </ScoreFrame>
       </div>
-      <p className="score-scroll-hint"><MoveHorizontal size={16} aria-hidden="true" /> Scroll sideways to see all 8 notes.</p>
+      <p className={`score-scroll-hint${wide ? " is-wide-hint" : ""}`}><MoveHorizontal size={16} aria-hidden="true" /> Scroll sideways to see all {notes.length} notes.</p>
     </section>
     <div className="key-legend" aria-label="Key selection legend">
       <span><i className="legend-unset">?</i> Not selected</span>
@@ -167,7 +168,7 @@ export function BlackWhiteQuestion({ scale, basePath, notes, dots, image }: Page
       <span><i className="legend-black">B</i> Black key</span>
     </div>
     <AnswerBar ready={ready} submitted={submitted} correct={correct} step={1}
-      hint="Select all 8 notes to check your answer."
+      hint={`Select all ${notes.length} notes to check your answer.`}
       wrongMessage="Not quite. The highlighted notes are the ones to change — the rest are already right."
       nextLabel="Next Question"
       onCheck={check} onRetry={retry} onNext={() => navigate(questionPath(basePath, 2))} />
@@ -257,7 +258,7 @@ export function IllustrationQuestion({ scale, basePath, options: source }: PageP
 function IllustrationImage({ src, index }: { src: string; index: number }) {
   const ready = useImageReady(src);
   return <>
-    <span className="score-skeleton" aria-hidden="true" />
+    <span className={`score-skeleton${ready ? " is-hidden" : ""}`} aria-hidden="true" />
     <img src={src} alt={`Illustration option ${index + 1}`} draggable={false} decoding="async"
       className={ready ? "is-ready" : ""} />
   </>;
@@ -285,7 +286,7 @@ export function FingeringQuestion({ scale, basePath, image, cells, options: sour
 
   useEffect(() => {
     if (!choice.correct) return;
-    playScale(pitches);
+    playScale(pitches, pitches.length > 8 ? 0.13 : 0.16);
   }, [choice.correct]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {

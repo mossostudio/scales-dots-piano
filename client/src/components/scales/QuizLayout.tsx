@@ -4,9 +4,11 @@ import { ArrowLeft, ArrowRight, Check, Home, RotateCcw, Volume2, VolumeX } from 
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { previousPath, questionPath, type QuizStep } from "./quizLogic";
 import { isMuted, playNote, subscribeSound, toggleMuted, unlockAudio } from "./audio";
-import { SCALE_META, nextScale, scaleSlug } from "./scaleMeta";
+import { SCALE_META, nextScale, scaleOf, scaleSlug } from "./scaleMeta";
 import { APP_RELEASED, APP_VERSION } from "./version";
 import type { RunResult } from "./progress";
+
+const TAB_STORAGE_KEY = "scales-dots-category-v1";
 
 export const QUIZ_STEPS = ["Keys", "Illustration", "Fingering"] as const;
 
@@ -60,7 +62,14 @@ export function QuizLayout({ scale, basePath, step, title, instruction, children
   scale: string; basePath: string; step: QuizStep; title: string; instruction: string; children: ReactNode;
 }) {
   const titleRef = useRef<HTMLHeadingElement>(null);
-  useEffect(() => { titleRef.current?.focus({ preventScroll: true }); }, [scale, step]);
+  useEffect(() => {
+    titleRef.current?.focus({ preventScroll: true });
+    try {
+      window.sessionStorage.setItem(TAB_STORAGE_KEY, scaleOf(scaleSlug(basePath)).category);
+    } catch {
+      /* ignore storage errors */
+    }
+  }, [scale, step, basePath]);
   return <div className="quiz-site">
     <header className="quiz-nav">
       <QuizBrand />
@@ -144,7 +153,7 @@ export function CompletionDialog({ open, scale, basePath, run, onClose }: {
       </dl>
       <div className="completion-actions">
         <button type="button" className="quiz-button quiz-primary" onClick={() => leave(`/${next.slug}/play`)}>
-          Next Scale: {next.label.replace(" major", "")} major <ArrowRight size={17} aria-hidden="true" />
+          Next Scale: {next.label} <ArrowRight size={17} aria-hidden="true" />
         </button>
         <button type="button" className="quiz-button quiz-secondary" onClick={() => leave("/")}>
           <Home size={17} aria-hidden="true" /> Back to Home

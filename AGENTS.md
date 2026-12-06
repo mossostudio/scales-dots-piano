@@ -1,15 +1,16 @@
 # Scales Dots for Piano
 
-A piano major-scale practice game for beginner pianists. Twelve major scales, three
-questions each: identify the black/white key of every note, pick the illustration that
-matches the key signature, and choose the correct two-hand fingering. Warm cream
-(#F5F0E8) Japanese-minimalist design with a four-colour dot system.
+A piano scale practice game for beginner pianists. Thirty-six scales across three
+categories — 12 Major, 12 Harmonic Minor, and 12 Melodic Minor — three questions each:
+identify the black/white key of every note, pick the illustration that matches the scale,
+and choose the correct two-hand fingering. Warm cream (#F5F0E8) Japanese-minimalist design
+with a four-colour dot system and category tabs on Home.
 
 Stack: React 19, TypeScript 5.6, Vite 7, Wouter 3.7.1 (patched), Tailwind 4,
 framer-motion, Radix Dialog, Vitest. Static frontend only — there is no backend and no
 API. Everything the learner does is stored in `localStorage` / `sessionStorage`.
 
-Current release: **v2.2.0, 28 November 2026** (see `client/src/components/scales/version.ts`).
+Current release: **v3.0.0, 5 December 2026** (see `client/src/components/scales/version.ts`).
 
 ## Commands
 
@@ -17,7 +18,7 @@ Current release: **v2.2.0, 28 November 2026** (see `client/src/components/scales
 pnpm install
 pnpm dev                 # Vite dev server on :3000
 pnpm check               # tsc --noEmit — must be clean before any hand-off
-npx vitest run client/src/components/scales/quizLogic.test.ts   # 64 tests
+pnpm test                # 125 Vitest regression tests across all 36 scales
 pnpm build               # production build
 ```
 
