@@ -340,7 +340,7 @@ export const SCALE_MEDIA: Record<string, ScaleMedia> = {
   "b-harmonic-minor": {
     play: "/media/score_b_harmonic_minor.webp",
     fingering: "/media/fing_b_harmonic_minor.webp",
-    illustration: ["/media/opt_f_major.webp", "/media/opt_dice_2_sweat.webp", "/media/opt_dice_3_run.webp", "/media/opt_b_major.webp"],
+    illustration: ["/media/opt_f_major.webp", "/media/opt_dice_2_sweat.webp", "/media/opt_dice_1_sit.webp", "/media/opt_b_major.webp"],
     cells: [
       { top: "12.54%", left: "16.66%", width: "5.35%", height: "14.00%" },
       { top: "12.54%", left: "27.11%", width: "5.35%", height: "14.00%" },
@@ -365,22 +365,22 @@ export const SCALE_MEDIA: Record<string, ScaleMedia> = {
     fingering: "/media/fing_fsharp_harmonic_minor.webp",
     illustration: ["/media/opt_f_major.webp", "/media/opt_ufo_ace.webp", "/media/opt_e_major.webp", "/media/opt_fsharp_major.webp"],
     cells: [
-      { top: "7.32%", left: "17.49%", width: "5.20%", height: "14.00%" },
-      { top: "7.32%", left: "28.18%", width: "5.20%", height: "14.00%" },
-      { top: "7.32%", left: "37.66%", width: "5.20%", height: "14.00%" },
-      { top: "7.32%", left: "48.65%", width: "5.20%", height: "14.00%" },
-      { top: "7.32%", left: "60.79%", width: "5.20%", height: "14.00%" },
-      { top: "7.32%", left: "70.51%", width: "5.20%", height: "14.00%" },
-      { top: "7.32%", left: "82.24%", width: "5.20%", height: "14.00%" },
-      { top: "7.32%", left: "93.64%", width: "5.20%", height: "14.00%" },
-      { top: "75.45%", left: "17.73%", width: "5.20%", height: "14.00%" },
-      { top: "75.45%", left: "27.94%", width: "5.20%", height: "14.00%" },
-      { top: "75.45%", left: "38.57%", width: "5.20%", height: "14.00%" },
-      { top: "75.45%", left: "49.23%", width: "5.20%", height: "14.00%" },
-      { top: "75.45%", left: "60.79%", width: "5.20%", height: "14.00%" },
-      { top: "75.45%", left: "71.42%", width: "5.20%", height: "14.00%" },
-      { top: "75.45%", left: "80.59%", width: "5.20%", height: "14.00%" },
-      { top: "75.45%", left: "93.13%", width: "5.20%", height: "14.00%" },
+      { top: "7.32%", left: "15.69%", width: "4.85%", height: "14.00%" },
+      { top: "7.32%", left: "25.33%", width: "4.85%", height: "14.00%" },
+      { top: "7.32%", left: "33.87%", width: "4.85%", height: "14.00%" },
+      { top: "7.32%", left: "43.78%", width: "4.85%", height: "14.00%" },
+      { top: "7.32%", left: "54.73%", width: "4.85%", height: "14.00%" },
+      { top: "7.32%", left: "63.49%", width: "4.85%", height: "14.00%" },
+      { top: "7.32%", left: "83.91%", width: "4.85%", height: "14.00%" },
+      { top: "7.32%", left: "94.18%", width: "4.85%", height: "14.00%" },
+      { top: "75.45%", left: "15.69%", width: "4.85%", height: "14.00%" },
+      { top: "75.45%", left: "25.33%", width: "4.85%", height: "14.00%" },
+      { top: "75.45%", left: "33.87%", width: "4.85%", height: "14.00%" },
+      { top: "75.45%", left: "43.78%", width: "4.85%", height: "14.00%" },
+      { top: "75.45%", left: "54.73%", width: "4.85%", height: "14.00%" },
+      { top: "75.45%", left: "63.49%", width: "4.85%", height: "14.00%" },
+      { top: "75.45%", left: "83.91%", width: "4.85%", height: "14.00%" },
+      { top: "75.45%", left: "94.18%", width: "4.85%", height: "14.00%" },
     ],
   },
   "csharp-harmonic-minor": {
@@ -524,7 +524,7 @@ export const SCALE_MEDIA: Record<string, ScaleMedia> = {
   "f-harmonic-minor": {
     play: "/media/score_f_harmonic_minor.webp",
     fingering: "/media/fing_f_harmonic_minor.webp",
-    illustration: ["/media/opt_f_major.webp", "/media/opt_dice_3_run.webp", "/media/opt_ab_major.webp", "/media/opt_ufo_bdf.webp"],
+    illustration: ["/media/opt_f_major.webp", "/media/opt_dice_1_sit.webp", "/media/opt_ab_major.webp", "/media/opt_ufo_bdf.webp"],
     cells: [
       { top: "12.54%", left: "16.37%", width: "5.35%", height: "14.00%" },
       { top: "12.54%", left: "26.83%", width: "5.35%", height: "14.00%" },
@@ -547,7 +547,7 @@ export const SCALE_MEDIA: Record<string, ScaleMedia> = {
   "bb-harmonic-minor": {
     play: "/media/score_bb_harmonic_minor.webp",
     fingering: "/media/fing_bb_harmonic_minor.webp",
-    illustration: ["/media/opt_f_major.webp", "/media/opt_bb_major.webp", "/media/opt_ab_major.webp", "/media/opt_db_major.webp"],
+    illustration: ["/media/opt_f_major.webp", "/media/opt_bb_major.webp", "/media/opt_dice_2_run.webp", "/media/opt_db_major.webp"],
     cells: [
       { top: "12.54%", left: "16.24%", width: "5.35%", height: "14.00%" },
       { top: "12.54%", left: "26.62%", width: "5.35%", height: "14.00%" },
@@ -616,7 +616,7 @@ export const SCALE_MEDIA: Record<string, ScaleMedia> = {
   "b-melodic-minor": {
     play: "/media/score_b_melodic_minor.webp",
     fingering: "/media/fing_b_melodic_minor.webp",
-    illustration: ["/media/opt_f_major.webp", "/media/opt_dice_2_run.webp", "/media/opt_e_major.webp", "/media/opt_ufo_ace.webp"],
+    illustration: ["/media/opt_f_major.webp", "/media/opt_dice_1_sit.webp", "/media/opt_dice_3_run.webp", "/media/opt_ufo_ace.webp"],
     cells: [
       { top: "12.54%", left: "16.59%", width: "5.35%", height: "14.00%" },
       { top: "12.54%", left: "27.01%", width: "5.35%", height: "14.00%" },
@@ -777,7 +777,7 @@ export const SCALE_MEDIA: Record<string, ScaleMedia> = {
   "c-melodic-minor": {
     play: "/media/score_c_melodic_minor.webp",
     fingering: "/media/fing_c_melodic_minor.webp",
-    illustration: ["/media/opt_g_major.webp", "/media/opt_c_major.webp", "/media/opt_dice_2_wave.webp", "/media/opt_f_major.webp"],
+    illustration: ["/media/opt_dice_1_left.webp", "/media/opt_c_major.webp", "/media/opt_dice_2_wave.webp", "/media/opt_f_major.webp"],
     cells: [
       { top: "11.73%", left: "16.69%", width: "5.35%", height: "14.00%" },
       { top: "11.73%", left: "27.25%", width: "5.35%", height: "14.00%" },
@@ -800,7 +800,7 @@ export const SCALE_MEDIA: Record<string, ScaleMedia> = {
   "f-melodic-minor": {
     play: "/media/score_f_melodic_minor.webp",
     fingering: "/media/fing_f_melodic_minor.webp",
-    illustration: ["/media/opt_f_major.webp", "/media/opt_dice_2_wave.webp", "/media/opt_ab_major.webp", "/media/opt_bb_major.webp"],
+    illustration: ["/media/opt_f_major.webp", "/media/opt_c_major.webp", "/media/opt_dice_1_sit.webp", "/media/opt_bb_major.webp"],
     cells: [
       { top: "12.54%", left: "16.40%", width: "5.35%", height: "14.00%" },
       { top: "12.54%", left: "26.88%", width: "5.35%", height: "14.00%" },
@@ -823,7 +823,7 @@ export const SCALE_MEDIA: Record<string, ScaleMedia> = {
   "bb-melodic-minor": {
     play: "/media/score_bb_melodic_minor.webp",
     fingering: "/media/fing_bb_melodic_minor.webp",
-    illustration: ["/media/opt_f_major.webp", "/media/opt_bb_major.webp", "/media/opt_dice_3_run.webp", "/media/opt_db_major.webp"],
+    illustration: ["/media/opt_f_major.webp", "/media/opt_bb_major.webp", "/media/opt_dice_1_sit.webp", "/media/opt_db_major.webp"],
     cells: [
       { top: "12.54%", left: "16.27%", width: "5.35%", height: "14.00%" },
       { top: "12.54%", left: "26.67%", width: "5.35%", height: "14.00%" },

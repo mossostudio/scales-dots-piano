@@ -31,53 +31,53 @@ export const ILLUSTRATION_NOTES: Record<string, string> = {
   "db-major":
     "The lenses read F and C — the only two white keys in D♭ major. Its other five notes, D♭, E♭, G♭, A♭ and B♭, are all black keys.",
   "a-harmonic-minor":
-    "One pip marks the single black key in A harmonic minor: the raised seventh, G\u266f. All seven other notes stay on white keys.",
+    "One pip marks the single black key in A harmonic minor: the raised seventh, G♯. All seven other notes stay on white keys.",
   "e-harmonic-minor":
-    "Two pips mark the two black keys in E harmonic minor: F\u266f from the key signature and the raised seventh, D\u266f.",
+    "Two pips mark the two black keys in E harmonic minor: F♯ from the key signature and the raised seventh, D♯.",
   "b-harmonic-minor":
-    "The house with a 4 in its smoke stands for the Big Group / Small Group rule: use the 4th finger on F\u266f\u2013G\u2013A\u266f\u2013B and avoid it on C\u266f\u2013D\u2013E.",
+    "The house with a 4 in its smoke stands for the Big Group / Small Group rule: use the 4th finger on F♯–G–A♯–B and avoid it on C♯–D–E.",
   "fsharp-harmonic-minor":
-    "The keyboard house shows the Big Group / Small Group rule: the 4th finger lands in F\u266f\u2013G\u266f\u2013A\u2013B (big group) and stays out of C\u266f\u2013D\u2013E (small group), while E\u266f is played on the F key.",
+    "The keyboard house shows the Big Group / Small Group rule: the 4th finger lands in F♯–G♯–A–B (big group) and stays out of C♯–D–E (small group), while E♯ is played on the F key.",
   "csharp-harmonic-minor":
-    "The UFO lists the three white keys in C\u266f harmonic minor \u2014 A, C (spelled B\u266f) and E \u2014 while its antenna marks B as the white key you skip.",
+    "The UFO lists the three white keys in C♯ harmonic minor — A, C (spelled B♯) and E — while its antenna marks B as the white key you skip.",
   "gsharp-harmonic-minor":
-    "The UFO shows the three white keys in G\u266f harmonic minor \u2014 E, G (spelled F\ud834\udd2a) and B \u2014 and marks F on the antenna as the white key you skip.",
+    "The UFO shows the three white keys in G♯ harmonic minor — E, G (spelled F×) and B — and marks F on the antenna as the white key you skip.",
   "eb-harmonic-minor":
-    "The UFO marks the three white keys in E\u266d harmonic minor \u2014 B (spelled C\u266d), D and F \u2014 with C on the antenna as the white key you skip.",
+    "The UFO marks the three white keys in E♭ harmonic minor — B (spelled C♭), D and F — with C on the antenna as the white key you skip.",
   "d-harmonic-minor":
-    "Two pips mark the two black keys in D harmonic minor: B\u266d from the key signature and the raised seventh, C\u266f.",
+    "Two pips mark the two black keys in D harmonic minor: B♭ from the key signature and the raised seventh, C♯.",
   "g-harmonic-minor":
-    "Three pips count the three black keys in G harmonic minor: B\u266d and E\u266d from the key signature plus the raised seventh, F\u266f.",
+    "Three pips count the three black keys in G harmonic minor: B♭ and E♭ from the key signature plus the raised seventh, F♯.",
   "c-harmonic-minor":
-    "Two pips mark the two black keys in C harmonic minor: E\u266d and A\u266d. Because the seventh is raised to B\u266e, the third flat from the key signature becomes a white key.",
+    "Two pips mark the two black keys in C harmonic minor: E♭ and A♭. Because the seventh is raised to B♮, the third flat from the key signature becomes a white key.",
   "f-harmonic-minor":
-    "The keyboard house with a 4 in its smoke marks F harmonic minor: the right hand uses 1-2-3-4 on F\u2013G\u2013A\u266d\u2013B\u266d and 1-2-3-4 again on C\u2013D\u266d\u2013E\u266e\u2013F, never reaching for 5.",
+    "The keyboard house with a 4 in its smoke marks F harmonic minor: the right hand uses 1-2-3-4 on F–G–A♭–B♭ and 1-2-3-4 again on C–D♭–E♮–F, never reaching for 5.",
   "bb-harmonic-minor":
-    "The keyboard house marks the Big Group / Small Group rule: both hands keep the 4th finger in the big group (F\u2013G\u266d\u2013A\u266e\u2013B\u266d) and avoid it on the small group (C\u2013D\u266d\u2013E\u266d).",
+    "The keyboard house marks the Big Group / Small Group rule: both hands keep the 4th finger in the big group (F–G♭–A♮–B♭) and avoid it on the small group (C–D♭–E♭).",
   "a-melodic-minor":
-    "Two pips mark the two raised black keys ascending in A melodic minor (F\u266f and G\u266f). On the way down, both return to natural, so all descending notes are white keys.",
+    "Two pips mark the two raised black keys ascending in A melodic minor (F♯ and G♯). On the way down, both return to natural, so all descending notes are white keys.",
   "e-melodic-minor":
-    "Three pips count the three black keys going up in E melodic minor: F\u266f, C\u266f and D\u266f. Descending lowers C\u266f and D\u266f back to natural, leaving only F\u266f black.",
+    "Three pips count the three black keys going up in E melodic minor: F♯, C♯ and D♯. Descending lowers C♯ and D♯ back to natural, leaving only F♯ black.",
   "b-melodic-minor":
-    "B melodic minor follows the same keyboard-house rule as B harmonic minor: keep the 4th finger in the big group (F\u266f\u2013G\u266f\u2013A\u266f\u2013B up, B\u2013A\u266e\u2013G\u266e\u2013F\u266f down) and out of C\u266f\u2013D\u2013E.",
+    "B melodic minor follows the same keyboard-house rule as B harmonic minor: keep the 4th finger in the big group (F♯–G♯–A♯–B up, B–A♮–G♮–F♯ down) and out of C♯–D–E.",
   "fsharp-melodic-minor":
-    "Four pips mark the four black keys ascending in F\u266f melodic minor (F\u266f, G\u266f, C\u266f and D\u266f), while E\u266f is played on the white F key. Descending lowers E\u266f and D\u266f back to E\u266e and D\u266e.",
+    "Four pips mark the four black keys ascending in F♯ melodic minor (F♯, G♯, C♯ and D♯), while E♯ is played on the white F key. Descending lowers E♯ and D♯ back to E♮ and D♮.",
   "csharp-melodic-minor":
-    "The keyboard house guides C\u266f melodic minor ascending: no 4th finger on the small group (C\u266f\u2013D\u266f\u2013E), and 4th finger on the big group (F\u266f\u2013G\u266f\u2013A\u266f), before thumb on B\u266f (C).",
+    "The keyboard house guides C♯ melodic minor ascending: no 4th finger on the small group (C♯–D♯–E), and 4th finger on the big group (F♯–G♯–A♯), before thumb on B♯ (C).",
   "gsharp-melodic-minor":
-    "The B\u2013E glasses match G\u266f melodic minor descending: lowering F\ud834\udd2a and E\u266f leaves only B and E as white keys plus all five black keys \u2014 the exact key set of its relative major, B major.",
+    "The B–E glasses match G♯ melodic minor descending: lowering F× and E♯ leaves only B and E as white keys plus all five black keys — the exact key set of its relative major, B major.",
   "eb-melodic-minor":
-    "The keyboard house guides E\u266d melodic minor ascending: use 4 on the three black keys G\u266d\u2013A\u266d\u2013B\u266d (big group) and omit 4 on C\u266e\u2013D\u266e\u2013E\u266d (small group), then lower to D\u266d and C\u266d (B) going down.",
+    "The keyboard house guides E♭ melodic minor ascending: use 4 on the three black keys G♭–A♭–B♭ (big group) and omit 4 on C♮–D♮–E♭ (small group), then lower to D♭ and C♭ (B) going down.",
   "d-melodic-minor":
-    "One pip fits both directions of D melodic minor: going up there is one black key (C\u266f, since B is raised to B\u266e), and coming down there is one black key (B\u266d, since C\u266f returns to C\u266e).",
+    "One pip fits both directions of D melodic minor: going up there is one black key (C♯, since B is raised to B♮), and coming down there is one black key (B♭, since C♯ returns to C♮).",
   "g-melodic-minor":
-    "Two pips match both halves of G melodic minor: ascending uses two black keys (B\u266d and F\u266f, with E\u266e white), and descending also uses two black keys (E\u266d and B\u266d, with F\u266e white).",
+    "Two pips match both halves of G melodic minor: ascending uses two black keys (B♭ and F♯, with E♮ white), and descending also uses two black keys (E♭ and B♭, with F♮ white).",
   "c-melodic-minor":
-    "One pip marks the single black key ascending in C melodic minor: only E\u266d is black because A and B are both raised to natural. Coming down adds B\u266d and A\u266d for three black keys.",
+    "One pip on the left face marks the single black key in the first half of C melodic minor ascending: only E♭ is black because A and B are raised to natural. Coming down adds B♭ and A♭ for three black keys.",
   "f-melodic-minor":
-    "F melodic minor shares the keyboard-house pattern with F major and F harmonic minor: the right hand runs 1-2-3-4 twice so the 4th finger always lands on B\u266d.",
+    "F melodic minor shares the keyboard-house pattern with F major and F harmonic minor: the right hand runs 1-2-3-4 twice so the 4th finger always lands on B♭.",
   "bb-melodic-minor":
-    "The keyboard house stands for the Big Group / Small Group fingering shared with B\u266d harmonic minor: use the 4th finger on F\u2013G\u2013A\u2013B\u266d (and F\u2013G\u266d\u2013A\u266d\u2013B\u266d down) and avoid it on C\u2013D\u266d\u2013E\u266d.",
+    "The keyboard house stands for the Big Group / Small Group fingering shared with B♭ harmonic minor: use the 4th finger on F–G–A–B♭ (and F–G♭–A♭–B♭ down) and avoid it on C–D♭–E♭.",
 };
 
 /** One short English fingering point per scale, shown after Question 3. */
@@ -108,51 +108,51 @@ export const FINGERING_NOTES: Record<string, string> = {
     "Right hand: 2-3 on D♭ and E♭, thumb under to 1 on F, then 2-3-4 and 1-2. The left hand ends on 2, so the last D♭ finishes under the second finger.",
 
   "a-harmonic-minor":
-    "Standard white-key fingering: right hand 1-2-3 then thumb under on D (1-2-3-4-5), with 4 on G\u266f; left hand 5-4-3-2-1 then 3 crosses over on F.",
+    "Standard white-key fingering: right hand 1-2-3 then thumb under on D (1-2-3-4-5), with 4 on G♯; left hand 5-4-3-2-1 then 3 crosses over on F.",
   "e-harmonic-minor":
-    "Right hand plays 1-2-3 with 2 on F\u266f, thumb under on A, and 4 on D\u266f; left hand runs 5-4-3-2-1 and crosses 3 over onto C.",
+    "Right hand plays 1-2-3 with 2 on F♯, thumb under on A, and 4 on D♯; left hand runs 5-4-3-2-1 and crosses 3 over onto C.",
   "b-harmonic-minor":
-    "Left hand starts on 4 (4-3-2-1) and crosses 4 over onto F\u266f so the 4th finger stays in the big group (F\u2013G\u2013A\u2013B); right hand uses 1-2-3-1-2-3-4-5.",
+    "Left hand starts on 4 (4-3-2-1) and crosses 4 over onto F♯ so the 4th finger stays in the big group (F♯–G–A♯–B); right hand uses 1-2-3-1-2-3-4-5.",
   "fsharp-harmonic-minor":
-    "Right hand starts 3-4 on F\u266f and G\u266f, thumb under on A (1-2-3), then thumb under on E\u266f (F) to finish 1-2-3. Left hand runs 4-3-2-1, crosses 3 onto C\u266f, and turns on 2.",
+    "Right hand starts 3-4 on F♯ and G♯, thumb under on A (1-2-3), then thumb under on D to finish 1-2-3 (with 2 on E♯/F). Left hand runs 4-3-2-1, crosses 3 onto C♯, and turns on 2.",
   "csharp-harmonic-minor":
-    "Right hand starts 3-4 on C\u266f and D\u266f, thumb on E (1-2-3), then thumb on B\u266f (C) to finish 1-2-3. Left hand runs 3-2-1, crosses 4 over onto F\u266f, and finishes 3-2-1-2.",
+    "Right hand starts 3-4 on C♯ and D♯, thumb on E (1-2-3), then thumb on A to finish 1-2-3 (with 2 on B♯/C). Left hand runs 3-2-1, crosses 4 over onto F♯, and finishes 3-2-1-2.",
   "gsharp-harmonic-minor":
-    "Same fingering layout as C\u266f harmonic minor: right hand 3-4-1-2-3-1-2-3 (thumbs on B and E, with 2 on F\ud834\udd2a/G); left hand 3-2-1-4-3-2-1-2 (4 crosses over onto C\u266f).",
+    "Same fingering layout as C♯ harmonic minor: right hand 3-4-1-2-3-1-2-3 (thumbs on B and E, with 2 on F×/G); left hand 3-2-1-4-3-2-1-2 (4 crosses over onto C♯).",
   "eb-harmonic-minor":
-    "Both hands start 2-1 on E\u266d and F, then use 2-3-4 (RH) and 4-3-2 (LH) across the three black keys G\u266d\u2013A\u266d\u2013B\u266d, thumbs on C\u266d (B), and finish on D\u2013E\u266d.",
+    "Both hands start 2-1 on E♭ and F, then use 2-3-4 (RH) and 4-3-2 (LH) across the three black keys G♭–A♭–B♭, thumbs on C♭ (B), and finish on D–E♭.",
   "d-harmonic-minor":
-    "Standard 1-2-3-1-2-3-4-5 in the right hand (3 on B\u266d, 4 on C\u266f) and 5-4-3-2-1-3-2-1 in the left hand (3 crosses over onto B\u266d, 2 on C\u266f).",
+    "Standard 1-2-3-1-2-3-4-5 in the right hand (3 on B♭, 4 on C♯) and 5-4-3-2-1-3-2-1 in the left hand (3 crosses over onto B♭, 2 on C♯).",
   "g-harmonic-minor":
-    "Right hand plays 1-2-3 (3 on B\u266d), thumb under on C, then 2-3-4-5 (3 on E\u266d, 4 on F\u266f). Left hand uses 5-4-3-2-1, crossing 3 over onto E\u266d.",
+    "Right hand plays 1-2-3 (3 on B♭), thumb under on C, then 2-3-4-5 (3 on E♭, 4 on F♯). Left hand uses 5-4-3-2-1, crossing 3 over onto E♭.",
   "c-harmonic-minor":
-    "Identical fingering to C major: right hand 1-2-3-1-2-3-4-5 (3 lands on E\u266d and A\u266d) and left hand 5-4-3-2-1-3-2-1 (3 crosses over onto A\u266d).",
+    "Identical fingering to C major: right hand 1-2-3-1-2-3-4-5 (3 lands on E♭ and A♭) and left hand 5-4-3-2-1-3-2-1 (3 crosses over onto A♭).",
   "f-harmonic-minor":
-    "Just like F major: right hand 1-2-3-4 then thumb under on C for 1-2-3-4 (so B\u266d stays under 4); left hand 5-4-3-2-1 then 3 crosses over onto D\u266d.",
+    "Just like F major: right hand 1-2-3-4 then thumb under on C for 1-2-3-4 (so B♭ stays under 4); left hand 5-4-3-2-1 then 3 crosses over onto D♭.",
   "bb-harmonic-minor":
-    "Both hands start 2-1 on B\u266d and C. Right hand plays 2-3 on D\u266d\u2013E\u266d, thumb on F, then 2-3-4; left hand crosses 3 onto D\u266d\u2013E\u266d\u2013F (3-2-1), then 4 over onto G\u266d (4-3-2).",
+    "Both hands start 2-1 on B♭ and C. Right hand plays 2-3 on D♭–E♭, thumb on F, then 2-3-4; left hand crosses 3 onto D♭–E♭–F (3-2-1), then 4 over onto G♭ (4-3-2).",
   "a-melodic-minor":
-    "Ascending and descending use the same white-key pattern as A harmonic minor: right hand 1-2-3-1-2-3-4-5 (3 and 4 on F\u266f and G\u266f going up) and left hand 5-4-3-2-1-3-2-1.",
+    "Ascending and descending use the same white-key pattern as A harmonic minor: right hand 1-2-3-1-2-3-4-5 (3 and 4 on F♯ and G♯ going up) and left hand 5-4-3-2-1-3-2-1.",
   "e-melodic-minor":
-    "Right hand plays 1-2-3-1-2-3-4-5 (3 and 4 take C\u266f and D\u266f ascending, then C\u266e and D\u266e descending); left hand plays 5-4-3-2-1-3-2-1 with 3 crossing over onto C\u266f.",
+    "Right hand plays 1-2-3-1-2-3-4-5 (3 and 4 take C♯ and D♯ ascending, then C♮ and D♮ descending); left hand plays 5-4-3-2-1-3-2-1 with 3 crossing over onto C♯.",
   "b-melodic-minor":
-    "Left hand begins on 4 (4-3-2-1) and crosses 4 over onto F\u266f (4-3-2-1), while the right hand keeps 1-2-3-1-2-3-4-5 both ascending and descending.",
+    "Left hand begins on 4 (4-3-2-1) and crosses 4 over onto F♯ (4-3-2-1), while the right hand keeps 1-2-3-1-2-3-4-5 both ascending and descending.",
   "fsharp-melodic-minor":
-    "Unlike F\u266f harmonic minor, the right hand starts 2-3 on F\u266f\u2013G\u266f and puts 3-4 on C\u266f\u2013D\u266f, thumb on E\u266f (F), finishing on 3 (2-3-1-2-3-4-1-3). Going down, right hand shifts to 2-1-3-2-1-4-3.",
+    "Unlike F♯ harmonic minor, the right hand starts 2-3 on F♯–G♯ and puts 3-4 on C♯–D♯, thumb on E♯ (F), finishing on 3 (2-3-1-2-3-4-1-3). Going down, right hand shifts to 2-1-3-2-1-4-3.",
   "csharp-melodic-minor":
-    "Right hand starts 2-3 on C\u266f\u2013D\u266f, thumb on E, then 2-3-4 across F\u266f\u2013G\u266f\u2013A\u266f, thumb on B\u266f (C) and 3 on top C\u266f. Left hand runs 3-2-1-4-3-2-1-2, then descends 1-2-3-4-1-2-3.",
+    "Right hand starts 2-3 on C♯–D♯, thumb on E, then 2-3-4 across F♯–G♯–A♯, thumb on B♯ (C) and 3 on top C♯. Left hand runs 3-2-1-4-3-2-1-2, then descends 1-2-3-4-1-2-3.",
   "gsharp-melodic-minor":
-    "Ascending matches G\u266f harmonic minor: right hand 3-4-1-2-3-1-2-3 (thumbs on B and E\u266f/F) and left hand 3-2-1-4-3-2-1-2. Descending shifts to RH 2-1-3-2-1-4-3 and LH 3-1-2-3-1-2-3.",
+    "Ascending matches G♯ harmonic minor: right hand 3-4-1-2-3-1-2-3 (thumbs on B and E♯/F) and left hand 3-2-1-4-3-2-1-2. Descending shifts to RH 2-1-3-2-1-4-3 and LH 3-1-2-3-1-2-3.",
   "eb-melodic-minor":
-    "Ascending matches E\u266d harmonic minor: RH 2-1-2-3-4-1-2-3 (thumbs on F and C\u266e) and LH 2-1-4-3-2-1-3-2. Descending shifts to RH 2-1-4-3-2-1-2 and LH 3-1-2-3-4-1-2.",
+    "Ascending matches E♭ harmonic minor: RH 2-1-2-3-4-1-2-3 (thumbs on F and C♮) and LH 2-1-4-3-2-1-3-2. Descending shifts to RH 2-1-4-3-2-1-2 and LH 3-1-2-3-4-1-2.",
   "d-melodic-minor":
-    "Right hand plays 1-2-3-1-2-3-4-5 (3 on B\u266e, 4 on C\u266f going up; 4 on C\u266e, 3 on B\u266d coming down); left hand plays 5-4-3-2-1-3-2-1.",
+    "Right hand plays 1-2-3-1-2-3-4-5 (3 on B♮, 4 on C♯ going up; 4 on C♮, 3 on B♭ coming down); left hand plays 5-4-3-2-1-3-2-1.",
   "g-melodic-minor":
-    "Standard 1-2-3-1-2-3-4-5 in the right hand and 5-4-3-2-1-3-2-1 in the left hand \u2014 the crossings stay on C and E/E\u266d in both directions.",
+    "Standard 1-2-3-1-2-3-4-5 in the right hand and 5-4-3-2-1-3-2-1 in the left hand — the crossings stay on C and E/E♭ in both directions.",
   "c-melodic-minor":
-    "Both hands keep the C-major fingering (RH 1-2-3-1-2-3-4-5, LH 5-4-3-2-1-3-2-1) while raising A and B going up and lowering them to B\u266d and A\u266d coming down.",
+    "Both hands keep the C-major fingering (RH 1-2-3-1-2-3-4-5, LH 5-4-3-2-1-3-2-1) while raising A and B going up and lowering them to B♭ and A♭ coming down.",
   "f-melodic-minor":
-    "Right hand plays 1-2-3-4 (ending on B\u266d) then 1-2-3-4 on C\u2013D\u266e\u2013E\u266e\u2013F up and F\u2013E\u266d\u2013D\u266d\u2013C down; left hand plays 5-4-3-2-1-3-2-1 throughout.",
+    "Right hand plays 1-2-3-4 (ending on B♭) then 1-2-3-4 on C–D♮–E♮–F up and F–E♭–D♭–C down; left hand plays 5-4-3-2-1-3-2-1 throughout.",
   "bb-melodic-minor":
-    "Both hands start 2-1 on B\u266d\u2013C: right hand 2-1-2-3-1-2-3-4 (thumbs on C and F), left hand 2-1-3-2-1-4-3-2 (4 crosses onto G\u266e going up and covers G\u266d coming down).",
+    "Both hands start 2-1 on B♭–C: right hand 2-1-2-3-1-2-3-4 (thumbs on C and F), left hand 2-1-3-2-1-4-3-2 (4 crosses onto G♮ going up and covers G♭ coming down).",
 };

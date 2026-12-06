@@ -35,5 +35,5 @@ export function ScaleFingering({ slug }: { slug: string }) {
   const row = rowFor(slug);
   const data = FINGERING_DATA[slug];
   return <FingeringQuestion scale={row.label} basePath={row.basePath}
-    options={data.options} image={data.image} cells={data.cells} />;
+    options={data.options} image={data.image} cells={data.cells} enharmonicTags={data.enharmonicTags} />;
 }

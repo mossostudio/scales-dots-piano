@@ -305,3 +305,97 @@ describe("P1-3 distractors are scale-specific", () => {
     }
   });
 });
+
+describe("v3.1.0 minor scale QA regressions", () => {
+  it("marks altered notes with external accidentals on all 24 minor scales", () => {
+    for (const [, slug] of scales) {
+      if (!slug.endsWith("-minor")) continue;
+      const { notes } = SCORE_DATA[slug];
+      if (slug.endsWith("-harmonic-minor")) {
+        expect(notes[6].accidental, `${slug} raised 7th`).toBeDefined();
+      } else {
+        expect(notes[5].accidental, `${slug} raised 6th`).toBeDefined();
+        expect(notes[6].accidental, `${slug} raised 7th`).toBeDefined();
+        expect(notes[8].accidental, `${slug} descending 7th`).toBeDefined();
+        expect(notes[9].accidental, `${slug} descending 6th`).toBeDefined();
+      }
+    }
+  });
+
+  it("separates adjacent note dots vertically on all 24 minor scales (no shared yPct)", () => {
+    for (const [, slug] of scales) {
+      if (!slug.endsWith("-minor")) continue;
+      const { dots } = SCORE_DATA[slug];
+      for (let i = 0; i < dots.length - 1; i++) {
+        expect(Math.abs(dots[i].yPct - dots[i + 1].yPct), `${slug} notes ${i}-${i + 1}`).toBeGreaterThanOrEqual(2);
+      }
+    }
+  });
+
+  it("never uses missing-glyph U+1D12A double-sharp anywhere in UI data or explanations", () => {
+    const explFile = readFileSync(new URL("./explanations.ts", import.meta.url), "utf8");
+    const metaFile = readFileSync(new URL("./scaleMeta.ts", import.meta.url), "utf8");
+    for (const src of [explFile, rowsFile, metaFile]) {
+      expect(src).not.toContain("\u{1D12A}");
+      expect(src).not.toContain("\\ud834\\udd2a");
+    }
+    expect(ILLUSTRATION_NOTES["gsharp-harmonic-minor"]).toContain("F×");
+    expect(FINGERING_NOTES["gsharp-harmonic-minor"]).toContain("F×");
+  });
+
+  it("keeps verified Q3 fingering explanations for F#, C#, and B harmonic minor", () => {
+    expect(FINGERING_NOTES["fsharp-harmonic-minor"]).toContain("thumb under on D to finish 1-2-3 (with 2 on E♯/F)");
+    expect(FINGERING_NOTES["csharp-harmonic-minor"]).toContain("thumb on A to finish 1-2-3 (with 2 on B♯/C)");
+    expect(FINGERING_NOTES["b-harmonic-minor"]).toContain("(F♯–G–A♯–B)");
+  });
+
+  it("attaches Q3 enharmonic dual labels to all 7 enharmonic minor fingering charts", () => {
+    const expected: Record<string, string[]> = {
+      "fsharp-harmonic-minor": ["E♯"],
+      "fsharp-melodic-minor": ["E♯"],
+      "csharp-harmonic-minor": ["B♯"],
+      "csharp-melodic-minor": ["B♯"],
+      "gsharp-harmonic-minor": ["F×"],
+      "gsharp-melodic-minor": ["E♯", "F×"],
+      "eb-harmonic-minor": ["C♭"],
+    };
+    for (const [slug, labels] of Object.entries(expected)) {
+      const tags = FINGERING_DATA[slug].enharmonicTags ?? [];
+      expect(tags.map(t => t.label), slug).toEqual(labels);
+    }
+  });
+
+  it("never pairs House-rule minor scales with a dice distractor matching the scale black-key count", () => {
+    const dicePips: Record<string, number> = {
+      "/media/opt_c_major.webp": 0,
+      "/media/opt_g_major.webp": 1,
+      "/media/opt_dice_1_sit.webp": 1,
+      "/media/opt_dice_1_left.webp": 1,
+      "/media/opt_d_major.webp": 2,
+      "/media/opt_dice_2_run.webp": 2,
+      "/media/opt_dice_2_sweat.webp": 2,
+      "/media/opt_dice_2_wave.webp": 2,
+      "/media/opt_a_major.webp": 3,
+      "/media/opt_dice_3_run.webp": 3,
+      "/media/opt_e_major.webp": 4,
+      "/media/opt_ab_major.webp": 4,
+    };
+    const houseChecks: [string, number[]][] = [
+      ["b-harmonic-minor", [3]],
+      ["f-harmonic-minor", [3]],
+      ["bb-harmonic-minor", [4]],
+      ["b-melodic-minor", [4, 2]],
+      ["f-melodic-minor", [2, 4]],
+      ["bb-melodic-minor", [3, 5]],
+    ];
+    for (const [slug, forbiddenCounts] of houseChecks) {
+      const distractors = ILLUSTRATION_DATA[slug].filter(opt => !opt.isCorrect);
+      for (const opt of distractors) {
+        const pips = dicePips[opt.src];
+        if (pips !== undefined) {
+          expect(forbiddenCounts, `${slug} ambiguous distractor ${opt.src}`).not.toContain(pips);
+        }
+      }
+    }
+  });
+});

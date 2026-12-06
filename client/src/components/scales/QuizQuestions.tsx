@@ -5,11 +5,12 @@ import { AnswerBar, CompletionDialog, QuizLayout } from "./QuizLayout";
 import { playNote, playScale, unlockAudio } from "./audio";
 import { FINGERING_NOTES, ILLUSTRATION_NOTES } from "./explanations";
 import { SCALE_MEDIA, SCALE_PITCH, scaleSlug } from "./scaleMedia";
-import { aspectStyle, preloadImages, useImageReady } from "./useImageReady";
+import { nextScale } from "./scaleMeta";
+import { aspectStyle, markImageDecoded, preloadImages, useImageReady } from "./useImageReady";
 import { markCompleted, readRun, recordAttempts, resetRun, type RunResult } from "./progress";
 import {
   cycleKey, incorrectNotes, questionPath, shuffleOptions, wrongNotesToClear,
-  type DigitCover, type FingeringOption, type IllustrationOption,
+  type DigitCover, type EnharmonicTag, type FingeringOption, type IllustrationOption,
   type KeySelection, type NoteDot, type ScaleNote,
 } from "./quizLogic";
 
@@ -29,7 +30,7 @@ function ScoreFrame({ src, alt, className, children }: {
   const ready = useImageReady(src);
   return <div className={`score-sheet${ready ? " is-ready" : ""}${className ? ` ${className}` : ""}`} style={aspectStyle(src)}>
     <span className="score-skeleton" aria-hidden="true" />
-    <img src={src} alt={alt} draggable={false} decoding="async" onLoad={() => undefined} />
+    <img src={src} alt={alt} draggable={false} decoding="async" onLoad={() => markImageDecoded(src)} />
     {children}
   </div>;
 }
@@ -85,12 +86,21 @@ export function BlackWhiteQuestion({ scale, basePath, notes, dots, image }: Page
   const [selections, setSelections] = useState<KeySelection[]>(() => notes.map(() => null));
   const [submitted, setSubmitted] = useState(false);
   const [attempts, setAttempts] = useState(0);
+  const [playingIndex, setPlayingIndex] = useState<number | null>(null);
   const locked = useRef(false);
+  const pulseTimers = useRef<number[]>([]);
   const wrong = submitted ? incorrectNotes(notes, selections) : [];
   const ready = selections.every(value => value !== null);
   const correct = submitted && wrong.length === 0;
   const pitches = SCALE_PITCH[slug];
   const media = SCALE_MEDIA[slug];
+
+  const clearPulseTimers = useCallback(() => {
+    pulseTimers.current.forEach(id => window.clearTimeout(id));
+    pulseTimers.current = [];
+  }, []);
+
+  useEffect(() => () => clearPulseTimers(), [clearPulseTimers]);
 
   // Question 2 needs its four illustrations and Question 3 its fingering sheet;
   // warm all five while the learner is still reading the score, so the next
@@ -104,8 +114,17 @@ export function BlackWhiteQuestion({ scale, basePath, notes, dots, image }: Page
 
   useEffect(() => {
     if (!correct) return;
-    playScale(pitches, pitches.length > 8 ? 0.13 : 0.16);
+    const gap = pitches.length > 8 ? 0.13 : 0.16;
+    playScale(pitches, gap);
     recordAttempts(slug, attempts);
+    // Synchronize a gentle pulse on each note dot in time with the scale playback.
+    clearPulseTimers();
+    pitches.forEach((_, index) => {
+      const id = window.setTimeout(() => setPlayingIndex(index), Math.round(index * gap * 1000));
+      pulseTimers.current.push(id);
+    });
+    const endId = window.setTimeout(() => setPlayingIndex(null), Math.round((pitches.length * gap + 0.35) * 1000));
+    pulseTimers.current.push(endId);
     // deliberately no auto-advance: P1 asks for a button, not a 1s jump
   }, [correct]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -125,7 +144,6 @@ export function BlackWhiteQuestion({ scale, basePath, notes, dots, image }: Page
     setSubmitted(false);
   }
 
-  const done = correct || submitted;
   const wide = notes.length > 8;
 
   return <QuizLayout scale={scale} basePath={basePath} step={1} title="Black or White?" instruction="Tap or click each note to cycle: ? → White key → Black key → ?.">
@@ -137,23 +155,32 @@ export function BlackWhiteQuestion({ scale, basePath, notes, dots, image }: Page
       <div className="score-scroll" tabIndex={0} aria-label="Scale score. On a small screen, scroll horizontally to see all notes.">
         <ScoreFrame src={image} alt={`${scale} scale score`} className={`score-sheet-notes${wide ? " is-wide" : ""}`}>
           {dots.map((dot, index) => {
+            const note = notes[index];
             const selected = selections[index];
             const isWrong = submitted && wrong.includes(index);
+            const isPlaying = playingIndex === index;
             const state = selected === null ? "unset" : selected ? "black" : "white";
             const label = selected === null ? "?" : selected ? "B" : "W";
             const lockedOut = submitted && !isWrong;
+            const accidentalDesc = note?.accidental ? ` (${note.accidental})` : "";
+            const enharmonicDesc = note?.enharmonic ? `, spelled ${note.enharmonic}` : "";
             return <button key={index} type="button"
-              className={`note-dot note-${state}${submitted ? isWrong ? " note-incorrect" : " note-correct" : ""}`}
+              className={`note-dot note-${state}${submitted ? isWrong ? " note-incorrect" : " note-correct" : ""}${isPlaying ? " is-playing" : ""}`}
               style={{ left: `${dot.xPct}%`, top: `${dot.yPct}%`, width: `${dot.rPct * 2.3}%` }}
-              aria-label={`Note ${index + 1}: ${selected === null ? "not selected" : selected ? "black key" : "white key"}${submitted ? isWrong ? ", incorrect" : ", correct" : ". Activate to change"}`}
+              aria-label={`Note ${index + 1}${accidentalDesc}${enharmonicDesc}: ${selected === null ? "not selected" : selected ? "black key" : "white key"}${submitted ? isWrong ? ", incorrect" : ", correct" : ". Activate to change"}`}
               aria-disabled={lockedOut || (submitted && isWrong === false)}
               data-note-index={index}
               onClick={() => {
                 if (lockedOut) return;
                 unlockAudio();
                 playNote(pitches[index]);
+                clearPulseTimers();
+                setPlayingIndex(index);
+                pulseTimers.current.push(window.setTimeout(() => setPlayingIndex(current => current === index ? null : current), 260));
                 setSelections(values => values.map((value, i) => i === index ? cycleKey(value) : value));
               }}>
+              {note?.accidental && <span className="note-accidental" aria-hidden="true">{note.accidental}</span>}
+              {note?.enharmonic && <span className="note-enharmonic" aria-hidden="true">{note.enharmonic}</span>}
               <span>{label}</span>
               {submitted && <span className="note-result" aria-hidden="true">{isWrong ? <X size={12} /> : <Check size={12} />}</span>}
             </button>;
@@ -198,9 +225,12 @@ export function IllustrationQuestion({ scale, basePath, options: source }: PageP
   }, [choice.correct, choice.showAnswer]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const finished = choice.correct || choice.showAnswer;
+  const instruction = slug === "gsharp-melodic-minor"
+    ? `Which illustration belongs to ${scale} (descending key set)? Select one of the four images.`
+    : `Which illustration belongs to ${scale}? Select one of the four images.`;
 
   return <QuizLayout scale={scale} basePath={basePath} step={2} title="Pick the Illustration"
-    instruction={`Which illustration belongs to ${scale}? Select one of the four images.`}>
+    instruction={instruction}>
     <div className="illustration-options" role="group" aria-label="Illustration options">
       {choice.options.map((option, index) => {
         const selected = choice.selected === option.id;
@@ -260,6 +290,7 @@ function IllustrationImage({ src, index }: { src: string; index: number }) {
   return <>
     <span className={`score-skeleton${ready ? " is-hidden" : ""}`} aria-hidden="true" />
     <img src={src} alt={`Illustration option ${index + 1}`} draggable={false} decoding="async"
+      onLoad={() => markImageDecoded(src)}
       className={ready ? "is-ready" : ""} />
   </>;
 }
@@ -267,8 +298,8 @@ function IllustrationImage({ src, index }: { src: string; index: number }) {
 /* ------------------------------------------------------------------ *
  * Question 3 — Select the Fingering
  * ------------------------------------------------------------------ */
-export function FingeringQuestion({ scale, basePath, image, cells, options: source }: PageProps & {
-  image: string; cells: DigitCover[]; options: FingeringOption[];
+export function FingeringQuestion({ scale, basePath, image, cells, options: source, enharmonicTags }: PageProps & {
+  image: string; cells: DigitCover[]; options: FingeringOption[]; enharmonicTags?: EnharmonicTag[];
 }) {
   const slug = scaleSlug(basePath);
   const choice = useSingleChoice(source);
@@ -276,6 +307,13 @@ export function FingeringQuestion({ scale, basePath, image, cells, options: sour
   const [run, setRun] = useState<RunResult>(() => readRun(slug));
   const note = FINGERING_NOTES[slug];
   const pitches = SCALE_PITCH[slug];
+  const isMelodic = slug.endsWith("-melodic-minor");
+
+  // Warm the next scale's Q1 score so pressing "Next Scale" transitions seamlessly.
+  useEffect(() => {
+    const nextMedia = SCALE_MEDIA[nextScale(slug).slug];
+    if (nextMedia?.play) preloadImages([nextMedia.play]);
+  }, [slug]);
 
   // The blank cells show the fingering of whatever option is currently selected,
   // which turns the choice into an instant visual preview (P1-3).
@@ -302,10 +340,17 @@ export function FingeringQuestion({ scale, basePath, image, cells, options: sour
   }
 
   const finished = choice.correct || choice.showAnswer;
+  const instruction = isMelodic
+    ? `Which ascending (1 octave) fingering combination is correct for ${scale}? Select one answer.`
+    : `Which fingering combination is correct for ${scale}? Select one answer.`;
 
   return <QuizLayout scale={scale} basePath={basePath} step={3} title="Select the Fingering"
-    instruction={`Which fingering combination is correct for ${scale}? Select one answer.`}>
+    instruction={instruction}>
     <section className="fingering-score-panel" aria-label="Scale score with the finger numbers left blank">
+      {isMelodic && <div className="fingering-panel-top">
+        <span>Ascending (1 octave)</span>
+        <span>Right &amp; Left Hand</span>
+      </div>}
       <ScoreFrame src={image} alt={`${scale} fingering score with the finger numbers left blank`}>
         {cells.map((cell, index) => {
           const digit = preview?.[index];
@@ -313,6 +358,16 @@ export function FingeringQuestion({ scale, basePath, image, cells, options: sour
             className={`fingering-cell${digit ? " has-digit" : ""}${choice.correct ? " is-right" : ""}`}
             style={cell} aria-hidden="true">
             {digit ?? ""}
+          </span>;
+        })}
+        {enharmonicTags?.map(tag => {
+          const cell = cells[tag.index];
+          if (!cell) return null;
+          const centerX = Number.parseFloat(cell.left) + Number.parseFloat(cell.width) / 2;
+          return <span key={tag.index} className="fingering-enharmonic"
+            style={{ left: `${centerX.toFixed(2)}%` }}
+            aria-label={`Enharmonic spelling ${tag.label}`}>
+            {tag.label}
           </span>;
         })}
       </ScoreFrame>

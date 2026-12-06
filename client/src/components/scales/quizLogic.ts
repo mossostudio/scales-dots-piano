@@ -1,10 +1,18 @@
 export type KeySelection = null | boolean;
 export type QuizStep = 1 | 2 | 3;
-export type ScaleNote = { id: number; name: string; isBlack: boolean };
+export type ScaleAccidental = "♯" | "♮" | "×" | "♭";
+export type ScaleNote = {
+  id: number;
+  name: string;
+  isBlack: boolean;
+  accidental?: ScaleAccidental;
+  enharmonic?: string;
+};
 export type NoteDot = { xPct: number; yPct: number; rPct: number };
 export type IllustrationOption = { id: string; label: string; src: string; isCorrect: boolean };
 export type FingeringOption = { id: string; rh: number[]; lh: number[]; isCorrect: boolean };
 export type DigitCover = { top: string; left: string; width: string; height: string };
+export type EnharmonicTag = { index: number; label: string };
 
 export function cycleKey(selection: KeySelection): KeySelection {
   return selection === null ? false : selection === false ? true : null;

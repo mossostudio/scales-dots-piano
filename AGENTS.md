@@ -10,7 +10,7 @@ Stack: React 19, TypeScript 5.6, Vite 7, Wouter 3.7.1 (patched), Tailwind 4,
 framer-motion, Radix Dialog, Vitest. Static frontend only — there is no backend and no
 API. Everything the learner does is stored in `localStorage` / `sessionStorage`.
 
-Current release: **v3.0.0, 5 December 2026** (see `client/src/components/scales/version.ts`).
+Current release: **v3.1.0, 5 December 2026** (see `client/src/components/scales/version.ts`).
 
 ## Commands
 
