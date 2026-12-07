@@ -10,7 +10,7 @@ Stack: React 19, TypeScript 5.6, Vite 7, Wouter 3.7.1 (patched), Tailwind 4,
 framer-motion, Radix Dialog, Vitest. Static frontend only — there is no backend and no
 API. Everything the learner does is stored in `localStorage` / `sessionStorage`.
 
-Current release: **v3.1.0, 5 December 2026** (see `client/src/components/scales/version.ts`).
+Current release: **v3.2.0, 6 December 2026** (see `client/src/components/scales/version.ts`).
 
 ## Commands
 
@@ -18,7 +18,7 @@ Current release: **v3.1.0, 5 December 2026** (see `client/src/components/scales/
 pnpm install
 pnpm dev                 # Vite dev server on :3000
 pnpm check               # tsc --noEmit — must be clean before any hand-off
-pnpm test                # 125 Vitest regression tests across all 36 scales
+pnpm test                # 134 Vitest regression tests across all 36 scales (EN & 繁中)
 pnpm build               # production build
 ```
 

@@ -7,6 +7,7 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import { ScaleFingering, ScaleIllustration, ScalePlay } from "./pages/ScaleQuestion";
 import { SCALE_ROWS } from "./components/scales/scaleData";
+import { LanguageProvider } from "./components/scales/i18n";
 
 /** Every scale shares one set of routes. Question 2 shows the illustration and
  *  question 3 shows the fingering, which is the order the learner sees.
@@ -47,12 +48,14 @@ function Router() {
 function App() {
   return (
     <ThemeProvider>
-      <TooltipProvider>
-        <ErrorBoundary>
-          <Router />
-        </ErrorBoundary>
-        <Toaster />
-      </TooltipProvider>
+      <LanguageProvider>
+        <TooltipProvider>
+          <ErrorBoundary>
+            <Router />
+          </ErrorBoundary>
+          <Toaster />
+        </TooltipProvider>
+      </LanguageProvider>
     </ThemeProvider>
   );
 }

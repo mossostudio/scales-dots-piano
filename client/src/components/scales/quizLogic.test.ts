@@ -10,6 +10,8 @@ import { IMAGE_SIZE } from "./imageAspect";
 import { SCALE_MEDIA, SCALE_PITCH } from "./scaleMedia";
 import { SCALE_META, nextScale, scalesInCategory } from "./scaleMeta";
 import { FINGERING_NOTES, ILLUSTRATION_NOTES } from "./explanations";
+import { FINGERING_NOTES_ZH, ILLUSTRATION_NOTES_ZH } from "./explanationsZh";
+import { formatCategoryLabel, formatReleaseDate, formatScaleName, formatSignature } from "./i18n";
 
 const scales: [string, string, number, string, string][] = [
   // 12 Major Scales
@@ -397,5 +399,42 @@ describe("v3.1.0 minor scale QA regressions", () => {
         }
       }
     }
+  });
+});
+
+describe("v3.2.0 Traditional Chinese localization", () => {
+  it("provides Traditional Chinese Q2 and Q3 explanations for all 36 scales with zero missing glyphs", () => {
+    const zhFile = readFileSync(new URL("./explanationsZh.ts", import.meta.url), "utf8");
+    expect(zhFile).not.toContain("\u{1D12A}");
+    for (const [, slug] of scales) {
+      expect(ILLUSTRATION_NOTES_ZH[slug]?.length, `${slug} zh Q2`).toBeGreaterThan(10);
+      expect(FINGERING_NOTES_ZH[slug]?.length, `${slug} zh Q3`).toBeGreaterThan(10);
+    }
+    expect(ILLUSTRATION_NOTES_ZH["gsharp-harmonic-minor"]).toContain("F×");
+    expect(FINGERING_NOTES_ZH["gsharp-harmonic-minor"]).toContain("F×");
+  });
+
+  it("formats scale names, categories, key signatures, and dates cleanly in EN and ZH", () => {
+    const cMajor = SCALE_META.find(s => s.slug === "c-major")!;
+    const fsharpHarm = SCALE_META.find(s => s.slug === "fsharp-harmonic-minor")!;
+    const bbMel = SCALE_META.find(s => s.slug === "bb-melodic-minor")!;
+    expect(formatScaleName(cMajor, "en")).toBe("C major");
+    expect(formatScaleName(cMajor, "zh")).toBe("C 大調");
+    expect(formatScaleName(fsharpHarm, "zh")).toBe("F♯ 和聲小調");
+    expect(formatScaleName(bbMel, "zh")).toBe("B♭ 旋律小調");
+    expect(formatSignature("No sharps or flats", "zh")).toBe("無升降記號");
+    expect(formatSignature("3 sharps", "zh")).toBe("3 個升號");
+    expect(formatSignature("6 flats", "zh")).toBe("6 個降號");
+    expect(formatCategoryLabel("major", "Major", "zh")).toBe("大調");
+    expect(formatCategoryLabel("harmonic-minor", "Harmonic Minor", "zh")).toBe("和聲小調");
+    expect(formatCategoryLabel("melodic-minor", "Melodic Minor", "zh")).toBe("旋律小調");
+    expect(formatReleaseDate("6 December 2026", "zh")).toBe("2026 年 12 月 6 日");
+    expect(formatReleaseDate("6 December 2026", "en")).toBe("6 December 2026");
+  });
+
+  it("keeps EN as default language and persists user choice via localStorage", () => {
+    const i18nFile = readFileSync(new URL("./i18n.tsx", import.meta.url), "utf8");
+    expect(i18nFile).toContain('const LANG_STORAGE_KEY = "scales-dots-lang-v1"');
+    expect(i18nFile).toContain('return "en"');
   });
 });

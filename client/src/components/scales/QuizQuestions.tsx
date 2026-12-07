@@ -4,8 +4,10 @@ import { ArrowRight, Check, X, MoveHorizontal, RotateCcw } from "lucide-react";
 import { AnswerBar, CompletionDialog, QuizLayout } from "./QuizLayout";
 import { playNote, playScale, unlockAudio } from "./audio";
 import { FINGERING_NOTES, ILLUSTRATION_NOTES } from "./explanations";
+import { FINGERING_NOTES_ZH, ILLUSTRATION_NOTES_ZH } from "./explanationsZh";
+import { formatScaleName, useLang } from "./i18n";
 import { SCALE_MEDIA, SCALE_PITCH, scaleSlug } from "./scaleMedia";
-import { nextScale } from "./scaleMeta";
+import { nextScale, scaleOf } from "./scaleMeta";
 import { aspectStyle, markImageDecoded, preloadImages, useImageReady } from "./useImageReady";
 import { markCompleted, readRun, recordAttempts, resetRun, type RunResult } from "./progress";
 import {
@@ -82,7 +84,10 @@ export function BlackWhiteQuestion({ scale, basePath, notes, dots, image }: Page
   notes: ScaleNote[]; dots: NoteDot[]; image: string;
 }) {
   const [, navigate] = useLocation();
+  const { lang } = useLang();
+  const zh = lang === "zh";
   const slug = scaleSlug(basePath);
+  const displayScale = zh ? formatScaleName(scaleOf(slug), "zh") : scale;
   const [selections, setSelections] = useState<KeySelection[]>(() => notes.map(() => null));
   const [submitted, setSubmitted] = useState(false);
   const [attempts, setAttempts] = useState(0);
@@ -145,29 +150,39 @@ export function BlackWhiteQuestion({ scale, basePath, notes, dots, image }: Page
   }
 
   const wide = notes.length > 8;
+  const selectedCount = selections.filter(value => value !== null).length;
 
-  return <QuizLayout scale={scale} basePath={basePath} step={1} title="Black or White?" instruction="Tap or click each note to cycle: ? → White key → Black key → ?.">
-    <section className="score-panel" aria-label="Interactive scale score">
+  return <QuizLayout scale={scale} basePath={basePath} step={1}
+    title={zh ? "黑鍵還是白鍵？" : "Black or White?"}
+    instruction={zh
+      ? "點擊每個音符循環切換：? → 白鍵 → 黑鍵 → ?。"
+      : "Tap or click each note to cycle: ? → White key → Black key → ?."}>
+    <section className="score-panel" aria-label={zh ? "互動音階樂譜" : "Interactive scale score"}>
       <div className="score-panel-top">
-        <span>Read the notes. Choose the keys.</span>
-        <span>{selections.filter(value => value !== null).length} / {notes.length} selected</span>
+        <span>{zh ? "看譜辨音，選出對應琴鍵。" : "Read the notes. Choose the keys."}</span>
+        <span>{zh ? `已選 ${selectedCount} / ${notes.length}` : `${selectedCount} / ${notes.length} selected`}</span>
       </div>
-      <div className="score-scroll" tabIndex={0} aria-label="Scale score. On a small screen, scroll horizontally to see all notes.">
-        <ScoreFrame src={image} alt={`${scale} scale score`} className={`score-sheet-notes${wide ? " is-wide" : ""}`}>
+      <div className="score-scroll" tabIndex={0} aria-label={zh ? "音階樂譜。於較窄螢幕上可左右滑動查看全部音符。" : "Scale score. On a small screen, scroll horizontally to see all notes."}>
+        <ScoreFrame src={image} alt={zh ? `${displayScale} 音階樂譜` : `${displayScale} scale score`} className={`score-sheet-notes${wide ? " is-wide" : ""}`}>
           {dots.map((dot, index) => {
             const note = notes[index];
             const selected = selections[index];
             const isWrong = submitted && wrong.includes(index);
             const isPlaying = playingIndex === index;
             const state = selected === null ? "unset" : selected ? "black" : "white";
-            const label = selected === null ? "?" : selected ? "B" : "W";
+            const label = selected === null ? "?" : selected ? (zh ? "黑" : "B") : (zh ? "白" : "W");
             const lockedOut = submitted && !isWrong;
             const accidentalDesc = note?.accidental ? ` (${note.accidental})` : "";
-            const enharmonicDesc = note?.enharmonic ? `, spelled ${note.enharmonic}` : "";
+            const enharmonicDesc = note?.enharmonic
+              ? (zh ? `，同音異名 ${note.enharmonic}` : `, spelled ${note.enharmonic}`)
+              : "";
+            const aria = zh
+              ? `第 ${index + 1} 個音符${accidentalDesc}${enharmonicDesc}：${selected === null ? "未選擇" : selected ? "黑鍵" : "白鍵"}${submitted ? isWrong ? "，錯誤" : "，正確" : "。點擊切換"}`
+              : `Note ${index + 1}${accidentalDesc}${enharmonicDesc}: ${selected === null ? "not selected" : selected ? "black key" : "white key"}${submitted ? isWrong ? ", incorrect" : ", correct" : ". Activate to change"}`;
             return <button key={index} type="button"
               className={`note-dot note-${state}${submitted ? isWrong ? " note-incorrect" : " note-correct" : ""}${isPlaying ? " is-playing" : ""}`}
               style={{ left: `${dot.xPct}%`, top: `${dot.yPct}%`, width: `${dot.rPct * 2.3}%` }}
-              aria-label={`Note ${index + 1}${accidentalDesc}${enharmonicDesc}: ${selected === null ? "not selected" : selected ? "black key" : "white key"}${submitted ? isWrong ? ", incorrect" : ", correct" : ". Activate to change"}`}
+              aria-label={aria}
               aria-disabled={lockedOut || (submitted && isWrong === false)}
               data-note-index={index}
               onClick={() => {
@@ -187,17 +202,20 @@ export function BlackWhiteQuestion({ scale, basePath, notes, dots, image }: Page
           })}
         </ScoreFrame>
       </div>
-      <p className={`score-scroll-hint${wide ? " is-wide-hint" : ""}`}><MoveHorizontal size={16} aria-hidden="true" /> Scroll sideways to see all {notes.length} notes.</p>
+      <p className={`score-scroll-hint${wide ? " is-wide-hint" : ""}`}>
+        <MoveHorizontal size={16} aria-hidden="true" />{" "}
+        {zh ? `左右滑動以查看全部 ${notes.length} 個音符。` : `Scroll sideways to see all ${notes.length} notes.`}
+      </p>
     </section>
-    <div className="key-legend" aria-label="Key selection legend">
-      <span><i className="legend-unset">?</i> Not selected</span>
-      <span><i className="legend-white">W</i> White key</span>
-      <span><i className="legend-black">B</i> Black key</span>
+    <div className="key-legend" aria-label={zh ? "琴鍵圖例" : "Key selection legend"}>
+      <span><i className="legend-unset">?</i> {zh ? "未選擇" : "Not selected"}</span>
+      <span><i className="legend-white">{zh ? "白" : "W"}</i> {zh ? "白鍵" : "White key"}</span>
+      <span><i className="legend-black">{zh ? "黑" : "B"}</i> {zh ? "黑鍵" : "Black key"}</span>
     </div>
     <AnswerBar ready={ready} submitted={submitted} correct={correct} step={1}
-      hint={`Select all ${notes.length} notes to check your answer.`}
-      wrongMessage="Not quite. The highlighted notes are the ones to change — the rest are already right."
-      nextLabel="Next Question"
+      hint={zh ? `請先為全部 ${notes.length} 個音符選擇黑白鍵。` : `Select all ${notes.length} notes to check your answer.`}
+      wrongMessage={zh ? "還差一點點。已標示出需要修改的音符，其餘都已經答對了。" : "Not quite. The highlighted notes are the ones to change — the rest are already right."}
+      nextLabel={zh ? "下一題" : "Next Question"}
       onCheck={check} onRetry={retry} onNext={() => navigate(questionPath(basePath, 2))} />
   </QuizLayout>;
 }
@@ -207,9 +225,12 @@ export function BlackWhiteQuestion({ scale, basePath, notes, dots, image }: Page
  * ------------------------------------------------------------------ */
 export function IllustrationQuestion({ scale, basePath, options: source }: PageProps & { options: IllustrationOption[] }) {
   const [, navigate] = useLocation();
+  const { lang } = useLang();
+  const zh = lang === "zh";
   const slug = scaleSlug(basePath);
+  const displayScale = zh ? formatScaleName(scaleOf(slug), "zh") : scale;
   const choice = useSingleChoice(source);
-  const explanation = ILLUSTRATION_NOTES[slug];
+  const explanation = zh ? (ILLUSTRATION_NOTES_ZH[slug] ?? ILLUSTRATION_NOTES[slug]) : ILLUSTRATION_NOTES[slug];
   const media = SCALE_MEDIA[slug];
 
   useEffect(() => {
@@ -226,12 +247,17 @@ export function IllustrationQuestion({ scale, basePath, options: source }: PageP
 
   const finished = choice.correct || choice.showAnswer;
   const instruction = slug === "gsharp-melodic-minor"
-    ? `Which illustration belongs to ${scale} (descending key set)? Select one of the four images.`
-    : `Which illustration belongs to ${scale}? Select one of the four images.`;
+    ? (zh
+      ? `哪一張插圖屬於 ${displayScale}（下行鍵位組合）？請從四張圖片中選出正確答案。`
+      : `Which illustration belongs to ${displayScale} (descending key set)? Select one of the four images.`)
+    : (zh
+      ? `哪一張插圖屬於 ${displayScale}？請從四張圖片中選出正確答案。`
+      : `Which illustration belongs to ${displayScale}? Select one of the four images.`);
 
-  return <QuizLayout scale={scale} basePath={basePath} step={2} title="Pick the Illustration"
+  return <QuizLayout scale={scale} basePath={basePath} step={2}
+    title={zh ? "配對插圖" : "Pick the Illustration"}
     instruction={instruction}>
-    <div className="illustration-options" role="group" aria-label="Illustration options">
+    <div className="illustration-options" role="group" aria-label={zh ? "插圖選項" : "Illustration options"}>
       {choice.options.map((option, index) => {
         const selected = choice.selected === option.id;
         const showRight = choice.correct || choice.showAnswer;
@@ -240,7 +266,9 @@ export function IllustrationQuestion({ scale, basePath, options: source }: PageP
         const firstMiss = choice.submitted && !choice.correct && !choice.showAnswer && selected;
         return <button key={option.id} type="button"
           className={`quiz-choice illustration-card${selected ? " is-selected" : ""}${right ? " is-right" : ""}${(wrong || firstMiss) ? " is-wrong" : ""}`}
-          aria-label={`Illustration option ${index + 1}${right ? ", correct answer" : wrong || firstMiss ? ", incorrect" : ""}`}
+          aria-label={zh
+            ? `插圖選項 ${index + 1}${right ? "，正確答案" : wrong || firstMiss ? "，錯誤" : ""}`
+            : `Illustration option ${index + 1}${right ? ", correct answer" : wrong || firstMiss ? ", incorrect" : ""}`}
           aria-pressed={selected} aria-disabled={choice.correct || choice.showAnswer}
           onClick={() => { unlockAudio(); choice.select(option.id); }}>
           <span className="illustration-frame" style={aspectStyle(option.src)}>
@@ -254,42 +282,48 @@ export function IllustrationQuestion({ scale, basePath, options: source }: PageP
       })}
     </div>
     {finished && explanation && <aside className="explanation-card" aria-live="polite">
-      <p className="explanation-label">{choice.correct ? "Why this one" : "The correct illustration"}</p>
+      <p className="explanation-label">
+        {choice.correct
+          ? (zh ? "為什麼是這張圖" : "Why this one")
+          : (zh ? "正確插圖解析" : "The correct illustration")}
+      </p>
       <p>{explanation}</p>
     </aside>}
     {choice.submitted && !choice.correct && !choice.showAnswer
       ? <div className="answer-bar answer-wrong">
         <div className="answer-message" role="status" aria-live="polite">
           <span className="feedback-symbol" aria-hidden="true">×</span>
-          <p>That illustration belongs to another scale. Look again — you have one more try.</p>
+          <p>{zh ? "這張插圖屬於其他音階。再仔細看看，你還有一次機會。" : "That illustration belongs to another scale. Look again — you have one more try."}</p>
         </div>
         <button type="button" className="quiz-button quiz-retry" onClick={choice.retry}>
-          <RotateCcw size={17} aria-hidden="true" /> Try Again
+          <RotateCcw size={17} aria-hidden="true" /> {zh ? "再試一次" : "Try Again"}
         </button>
       </div>
       : choice.showAnswer && !choice.correct
         ? <div className="answer-bar answer-wrong">
           <div className="answer-message" role="status" aria-live="polite">
             <span className="feedback-symbol" aria-hidden="true">×</span>
-            <p>That illustration belongs to another scale. The correct one is marked in green.</p>
+            <p>{zh ? "這張插圖屬於其他音階，正確答案已以綠色標示。" : "That illustration belongs to another scale. The correct one is marked in green."}</p>
           </div>
           <button type="button" className="quiz-button quiz-primary" onClick={() => navigate(questionPath(basePath, 3))}>
-            Next Question <ArrowRight size={18} aria-hidden="true" />
+            {zh ? "下一題" : "Next Question"} <ArrowRight size={18} aria-hidden="true" />
           </button>
         </div>
         : <AnswerBar ready={choice.selected !== null} submitted={choice.submitted} correct={choice.correct}
-          step={2} hint="Select an illustration to check your answer."
-          wrongMessage="That illustration belongs to another scale."
-          nextLabel="Next Question"
+          step={2}
+          hint={zh ? "請先選擇一張插圖再檢查答案。" : "Select an illustration to check your answer."}
+          wrongMessage={zh ? "這張插圖屬於其他音階。" : "That illustration belongs to another scale."}
+          nextLabel={zh ? "下一題" : "Next Question"}
           onCheck={choice.check} onRetry={() => { choice.reveal(); }} onNext={() => navigate(questionPath(basePath, 3))} />}
   </QuizLayout>;
 }
 
 function IllustrationImage({ src, index }: { src: string; index: number }) {
+  const { lang } = useLang();
   const ready = useImageReady(src);
   return <>
     <span className={`score-skeleton${ready ? " is-hidden" : ""}`} aria-hidden="true" />
-    <img src={src} alt={`Illustration option ${index + 1}`} draggable={false} decoding="async"
+    <img src={src} alt={lang === "zh" ? `插圖選項 ${index + 1}` : `Illustration option ${index + 1}`} draggable={false} decoding="async"
       onLoad={() => markImageDecoded(src)}
       className={ready ? "is-ready" : ""} />
   </>;
@@ -301,11 +335,14 @@ function IllustrationImage({ src, index }: { src: string; index: number }) {
 export function FingeringQuestion({ scale, basePath, image, cells, options: source, enharmonicTags }: PageProps & {
   image: string; cells: DigitCover[]; options: FingeringOption[]; enharmonicTags?: EnharmonicTag[];
 }) {
+  const { lang } = useLang();
+  const zh = lang === "zh";
   const slug = scaleSlug(basePath);
+  const displayScale = zh ? formatScaleName(scaleOf(slug), "zh") : scale;
   const choice = useSingleChoice(source);
   const [complete, setComplete] = useState(false);
   const [run, setRun] = useState<RunResult>(() => readRun(slug));
-  const note = FINGERING_NOTES[slug];
+  const note = zh ? (FINGERING_NOTES_ZH[slug] ?? FINGERING_NOTES[slug]) : FINGERING_NOTES[slug];
   const pitches = SCALE_PITCH[slug];
   const isMelodic = slug.endsWith("-melodic-minor");
 
@@ -341,17 +378,22 @@ export function FingeringQuestion({ scale, basePath, image, cells, options: sour
 
   const finished = choice.correct || choice.showAnswer;
   const instruction = isMelodic
-    ? `Which ascending (1 octave) fingering combination is correct for ${scale}? Select one answer.`
-    : `Which fingering combination is correct for ${scale}? Select one answer.`;
+    ? (zh
+      ? `哪一組上行（1 個八度）雙手指法適用於 ${displayScale}？請選出正確答案。`
+      : `Which ascending (1 octave) fingering combination is correct for ${displayScale}? Select one answer.`)
+    : (zh
+      ? `哪一組雙手指法適用於 ${displayScale}？請選出正確答案。`
+      : `Which fingering combination is correct for ${displayScale}? Select one answer.`);
 
-  return <QuizLayout scale={scale} basePath={basePath} step={3} title="Select the Fingering"
+  return <QuizLayout scale={scale} basePath={basePath} step={3}
+    title={zh ? "選擇雙手指法" : "Select the Fingering"}
     instruction={instruction}>
-    <section className="fingering-score-panel" aria-label="Scale score with the finger numbers left blank">
+    <section className="fingering-score-panel" aria-label={zh ? "隱藏指法數字的音階譜" : "Scale score with the finger numbers left blank"}>
       {isMelodic && <div className="fingering-panel-top">
-        <span>Ascending (1 octave)</span>
-        <span>Right &amp; Left Hand</span>
+        <span>{zh ? "上行（1 個八度）" : "Ascending (1 octave)"}</span>
+        <span>{zh ? "雙手合奏" : "Right & Left Hand"}</span>
       </div>}
-      <ScoreFrame src={image} alt={`${scale} fingering score with the finger numbers left blank`}>
+      <ScoreFrame src={image} alt={zh ? `${displayScale} 隱藏指法的音階圖` : `${displayScale} fingering score with the finger numbers left blank`}>
         {cells.map((cell, index) => {
           const digit = preview?.[index];
           return <span key={index}
@@ -366,13 +408,13 @@ export function FingeringQuestion({ scale, basePath, image, cells, options: sour
           const centerX = Number.parseFloat(cell.left) + Number.parseFloat(cell.width) / 2;
           return <span key={tag.index} className="fingering-enharmonic"
             style={{ left: `${centerX.toFixed(2)}%` }}
-            aria-label={`Enharmonic spelling ${tag.label}`}>
+            aria-label={zh ? `同音異名 ${tag.label}` : `Enharmonic spelling ${tag.label}`}>
             {tag.label}
           </span>;
         })}
       </ScoreFrame>
     </section>
-    <div className="fingering-options" role="group" aria-label="Fingering options">
+    <div className="fingering-options" role="group" aria-label={zh ? "指法選項" : "Fingering options"}>
       {choice.options.map((option, index) => {
         const selected = choice.selected === option.id;
         const showRight = choice.correct || choice.showAnswer;
@@ -380,53 +422,67 @@ export function FingeringQuestion({ scale, basePath, image, cells, options: sour
         const wrong = choice.revealed && selected && !option.isCorrect;
         const firstMiss = choice.submitted && !choice.correct && !choice.showAnswer && selected;
         const letter = String.fromCharCode(65 + index);
+        const statusText = right
+          ? (zh ? "正確答案" : "Correct answer")
+          : firstMiss
+            ? (zh ? "不是這組" : "Not this one")
+            : selected
+              ? (zh ? "已選擇" : "Selected")
+              : (zh ? "指法選項" : "Fingering option");
         return <button key={option.id} type="button"
           className={`quiz-choice fingering-card${selected ? " is-selected" : ""}${right ? " is-right" : ""}${(wrong || firstMiss) ? " is-wrong" : ""}`}
-          aria-label={`Fingering option ${letter}. Right hand: ${option.rh.join(", ")}. Left hand: ${option.lh.join(", ")}${right ? ". Correct answer" : wrong || firstMiss ? ". Incorrect" : ""}`}
+          aria-label={zh
+            ? `指法選項 ${letter}。右手：${option.rh.join("、")}。左手：${option.lh.join("、")}${right ? "。正確答案" : wrong || firstMiss ? "。錯誤" : ""}`
+            : `Fingering option ${letter}. Right hand: ${option.rh.join(", ")}. Left hand: ${option.lh.join(", ")}${right ? ". Correct answer" : wrong || firstMiss ? ". Incorrect" : ""}`}
           aria-pressed={selected} aria-disabled={choice.correct || choice.showAnswer}
           onClick={() => { unlockAudio(); choice.select(option.id); }}>
           <div className="fingering-card-top">
             <span className="option-letter" aria-hidden="true">{letter}</span>
-            <span>{right ? "Correct answer" : firstMiss ? "Not this one" : selected ? "Selected" : "Fingering option"}</span>
+            <span>{statusText}</span>
             {(selected || right) && <span className="fingering-card-check" aria-hidden="true">
               {(wrong || firstMiss) ? <X size={17} /> : <Check size={17} />}
             </span>}
           </div>
-          <div className="hand-row"><span className="hand-label">Right Hand (RH)</span>
+          <div className="hand-row"><span className="hand-label">{zh ? "右手 (RH)" : "Right Hand (RH)"}</span>
             <span className="finger-digits" aria-hidden="true">{option.rh.map((digit, i) => <span key={i}>{digit}</span>)}</span></div>
-          <div className="hand-row"><span className="hand-label">Left Hand (LH)</span>
+          <div className="hand-row"><span className="hand-label">{zh ? "左手 (LH)" : "Left Hand (LH)"}</span>
             <span className="finger-digits" aria-hidden="true">{option.lh.map((digit, i) => <span key={i}>{digit}</span>)}</span></div>
         </button>;
       })}
     </div>
     {finished && note && <aside className="explanation-card" aria-live="polite">
-      <p className="explanation-label">{choice.correct ? "Fingering point" : "The correct fingering"}</p>
+      <p className="explanation-label">
+        {choice.correct
+          ? (zh ? "指法重點" : "Fingering point")
+          : (zh ? "正確指法解析" : "The correct fingering")}
+      </p>
       <p>{note}</p>
     </aside>}
     {choice.submitted && !choice.correct && !choice.showAnswer
       ? <div className="answer-bar answer-wrong">
         <div className="answer-message" role="status" aria-live="polite">
           <span className="feedback-symbol" aria-hidden="true">×</span>
-          <p>Not this one. Read the two rows again — you have one more try.</p>
+          <p>{zh ? "不是這組。再核對一次上下兩行指法，你還有一次機會。" : "Not this one. Read the two rows again — you have one more try."}</p>
         </div>
         <button type="button" className="quiz-button quiz-retry" onClick={choice.retry}>
-          <RotateCcw size={17} aria-hidden="true" /> Try Again
+          <RotateCcw size={17} aria-hidden="true" /> {zh ? "再試一次" : "Try Again"}
         </button>
       </div>
       : choice.showAnswer && !choice.correct
         ? <div className="answer-bar answer-wrong">
           <div className="answer-message" role="status" aria-live="polite">
             <span className="feedback-symbol" aria-hidden="true">×</span>
-            <p>Not this one. The correct fingering is marked in green.</p>
+            <p>{zh ? "不是這組，正確指法已以綠色標示。" : "Not this one. The correct fingering is marked in green."}</p>
           </div>
           <button type="button" className="quiz-button quiz-primary" onClick={finish}>
-            Finish
+            {zh ? "完成" : "Finish"}
           </button>
         </div>
         : <AnswerBar ready={choice.selected !== null} submitted={choice.submitted} correct={choice.correct}
-          step={3} hint="Select a fingering option to check your answer."
-          wrongMessage="Not this one."
-          nextLabel="Finish"
+          step={3}
+          hint={zh ? "請先選擇一組指法再檢查答案。" : "Select a fingering option to check your answer."}
+          wrongMessage={zh ? "不是這組。" : "Not this one."}
+          nextLabel={zh ? "完成" : "Finish"}
           onCheck={choice.check} onRetry={() => { choice.reveal(); }} onNext={finish} />}
     <CompletionDialog open={complete} scale={scale} basePath={basePath} run={run} onClose={() => setComplete(false)} />
   </QuizLayout>;
